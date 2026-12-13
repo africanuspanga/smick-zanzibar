@@ -2,6 +2,7 @@ import Link from "next/link"
 import { Mail, MapPin, Phone } from "lucide-react"
 import { BrandMark } from "@/components/brand-mark"
 import { WhatsAppIcon } from "@/components/icons"
+import { guides } from "@/lib/data/guides"
 import { tours } from "@/lib/data/tours"
 import { safaris } from "@/lib/data/safaris"
 import { site, whatsappUrl } from "@/lib/site"
@@ -10,6 +11,7 @@ const company = [
   { href: "/packages", label: "Holiday packages" },
   { href: "/transfers", label: "Airport & hotel pickups" },
   { href: "/car-rental", label: "Car rental" },
+  { href: "/guides", label: "Zanzibar travel guides" },
   { href: "/about", label: "About SMICK" },
   { href: "/contact", label: "Contact us" },
 ]
@@ -77,6 +79,19 @@ export default function SiteFooter() {
             </ul>
           </div>
         </div>
+
+        <nav aria-label="Zanzibar travel guides" className="border-t border-white/10 py-6">
+          <h3 className="text-sm font-bold tracking-wider text-white uppercase">Zanzibar guides</h3>
+          <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
+            {guides.map((g) => (
+              <li key={g.slug}>
+                <Link href={`/guides/${g.slug}`} className="transition-colors hover:text-sun">
+                  {g.linkLabel}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div className="flex flex-col gap-2 border-t border-white/10 py-6 text-xs text-white/50 sm:flex-row sm:justify-between">
           <p>
